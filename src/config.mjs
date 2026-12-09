@@ -7,7 +7,8 @@ export const config = {
   // TODO: nazwa i domena sklepu – do wymyślenia
   // UWAGA: „Volvo” w nazwie to znak towarowy Volvo – przed startem lepiej wymyślić własną nazwę.
   shopName: "Volvo Classic",
-  tagline: "OEM+ Upgrades",
+  tagline: "OEM+ Upgrades",         // motyw grafitowy
+  taglineBlue: "Upgrade your classic", // motyw niebieski
   domain: "https://seler09.github.io/sklep940",
 
   // TODO: dane sprzedawcy (wymagane w regulaminie i przez Stripe)

@@ -12,6 +12,7 @@ export const products = [
     availability: "in_stock",
     shipDays: 3,
     image: "img/tunnel-frame.svg", // grafika (motyw niebieski)
+    photoBlue: "img/tunnel-frame-blue.jpg", // TODO: zdjęcie z makiety
     photo: "img/tunnel-frame.jpg", // TODO: zdjęcie z makiety – podmienić na prawdziwe
     fits: ["Volvo 940"],
     features: {
@@ -86,6 +87,7 @@ export const products = [
     availability: "made_to_order",
     shipDays: 14,
     image: "img/round-clock.svg", // grafika (motyw niebieski)
+    photoBlue: "img/round-clock-blue.jpg", // TODO: zdjęcie z makiety
     photo: "img/round-clock.jpg", // TODO: zdjęcie z makiety (zegar cyfrowy!) – podmienić na prawdziwe
     fits: ["Volvo 940", "Volvo 960"],
     features: {
