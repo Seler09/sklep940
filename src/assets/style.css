@@ -357,3 +357,60 @@ mark.todo { background: rgba(242,180,67,.18); color: var(--warn); border-radius:
 @media (max-width: 600px) {
   [data-theme=noir] .pbody { padding: 16px 18px 20px; }
 }
+
+/* ---------- Grafit v2 – bliżej makiety: szeroki układ, mocniejsze zdjęcie ---------- */
+[data-theme=noir] { --wrap: 1640px; }
+[data-theme=noir] .wrap { padding-left: max(3.6vw, 16px); padding-right: max(3.6vw, 16px); }
+[data-theme=noir] .site-header .wrap { min-height: 66px; }
+[data-theme=noir] .nav { gap: 22px; }
+[data-theme=noir] .nav a { padding: 24px 6px 22px; }
+
+[data-theme=noir] .hero {
+  background:
+    linear-gradient(90deg, var(--bg) 0%, var(--bg) 34%, rgba(11,11,12,.55) 46%, rgba(11,11,12,0) 60%),
+    linear-gradient(0deg, rgba(11,11,12,.9) 0%, rgba(11,11,12,0) 18%),
+    url("img/hero-noir.jpg") right center / auto 100% no-repeat, var(--bg);
+  min-height: 400px;
+  border-bottom: 1px solid var(--line);
+}
+[data-theme=noir] .hero-in { padding-top: 52px; padding-bottom: 52px; }
+[data-theme=noir] .hero h1 { font-weight: 400; color: #dfe2e7; font-size: clamp(40px, 3.7vw, 66px); line-height: 1.04; max-width: 11.5em; margin-bottom: 18px; }
+[data-theme=noir] .hero .lead { font-size: 18px; color: #b4b8bf; max-width: 27em; margin-bottom: 30px; }
+[data-theme=noir] .kicker { margin-bottom: 18px; }
+
+[data-theme=noir] .products { gap: 28px; padding-top: 24px; padding-bottom: 24px; }
+[data-theme=noir] .pcard { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 28px; align-items: stretch; background: #141416; }
+[data-theme=noir] .pimg { min-height: 0; aspect-ratio: 16 / 9; padding: 18px; background: radial-gradient(ellipse at 45% 40%, #f4f4f5 0%, #cfcfd2 70%, #b9b9bd 100%); }
+[data-theme=noir] .pimg img { max-height: 160px; }
+[data-theme=noir] .pbody { padding: 26px 26px 22px 0; }
+[data-theme=noir] .pbody h3 { font-size: 22px; font-weight: 400; color: #e6e8ec; margin-bottom: 8px; }
+[data-theme=noir] .pfit { display: none; }
+[data-theme=noir] .pbody > p { font-size: 15.5px; line-height: 1.5; color: #b4b8bf; margin-bottom: 0; }
+[data-theme=noir] .pfoot { display: none; }
+[data-theme=noir] .pmore { margin-top: auto; padding-top: 22px; }
+[data-theme=noir] .pmore::before { top: 8px; }
+
+[data-theme=noir] .badges { border-top: 1px solid var(--line); }
+[data-theme=noir] .badge { padding: 18px 12px; font-size: 15px; }
+[data-theme=noir] .badge svg { width: 34px; height: 34px; }
+
+[data-theme=noir] .story { min-height: 260px; }
+[data-theme=noir] .story-in { padding-top: 40px; padding-bottom: 40px; }
+[data-theme=noir] .story h2 { font-weight: 400; color: #e6e8ec; max-width: none; }
+
+@media (max-width: 1100px) {
+  [data-theme=noir] .pcard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  [data-theme=noir] .hero { background:
+      linear-gradient(0deg, var(--bg) 6%, rgba(11,11,12,.82) 55%, rgba(11,11,12,.45) 100%),
+      url("img/hero-noir.jpg") 40% center / cover no-repeat, var(--bg); min-height: 0; }
+}
+@media (max-width: 600px) {
+  [data-theme=noir] .pcard { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  [data-theme=noir] .pbody { padding: 20px 18px 22px; }
+}
+[data-theme=noir] .big-price { font-weight: 300; }
+[data-theme=noir] .fits { color: var(--muted); font-weight: 400; letter-spacing: .06em; text-transform: uppercase; font-size: 12px; }
+[data-theme=noir] .product .img { max-height: 620px; aspect-ratio: 1; }
+[data-theme=noir] .summary tr.total td { font-weight: 400; }
