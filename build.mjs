@@ -13,6 +13,7 @@ import { config } from "./src/config.mjs";
 import { products } from "./src/products.mjs";
 import { i18n } from "./src/i18n.mjs";
 import { legal } from "./src/legal.mjs";
+import { pages as contentPages } from "./src/pages.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "dist");
@@ -48,13 +49,22 @@ const ICONS = {
   wrench: svg('<path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9 .1-.1A4 4 0 0 0 14.5 5.5z" transform="rotate(0)"/><path d="M4 20l5-5"/>'),
   car: svg('<path d="M3 15v-3l2-5h14l2 5v3"/><path d="M3 15h18v3H3z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/><path d="M6 12h12"/>'),
   check: svg('<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.5 12.2l3 3 6-6.4" stroke="#fff" stroke-width="2.2"/>'),
+  search: svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),
+  bag: svg('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
+  chevron: svg('<path d="M7 10l5 5 5-5"/>', ' class="chev"'),
+  burger: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  diamond: svg('<path d="M6 4h12l3.5 5L12 21 2.5 9z"/><path d="M2.5 9h19M9 4l-1.5 5L12 21l4.5-12L15 4"/>'),
+  tools: svg('<path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-2 2-4-4"/><path d="M15 9l-9.5 9.5a1.6 1.6 0 0 1-2.3-2.3L12.7 6.7"/><path d="M4 4l5 5M3 7l4-4 3 3-4 4z"/><path d="M14 14l5.5 5.5a1.5 1.5 0 0 0 2-2L16 12"/>'),
+  headset: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>'),
   arrowLong: svg('<path d="M4 12h16M14 6l6 6-6 6"/>', ' stroke-width="1.6"'),
   arrow: svg('<path d="M9 6l6 6-6 6"/>', ' stroke-width="2.2"'),
   facebook: svg('<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M13.2 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.1 1.2-1.1h1.2V6a15 15 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.6H9V13h1.8v6z" fill="#141a24" stroke="none"/>'),
   youtube: svg('<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="M10 9l5 3-5 3z" fill="#141a24" stroke="none"/>'),
 };
 const logo = (href, t) =>
-  `<a class="logo" href="${href}"><span class="logo-name">${esc(config.shopName)}</span><span class="logo-tag">${esc(t.tagline)}</span></a>`;
+  `<a class="logo" href="${href}"><span class="logo-name">${esc(config.shopName)}</span><span class="logo-tag">${esc(config.tagline)}</span></a>`;
+const themeToggle = (t) =>
+  `<button class="theme-toggle" type="button" data-label-blue="${esc(t.theme.blue)}" data-label-noir="${esc(t.theme.noir)}" aria-label="${esc(t.theme.label)}"><span class="sw sw-blue" aria-hidden="true"></span><span class="sw sw-noir" aria-hidden="true"></span><span class="tt">${esc(t.theme.label)}</span></button>`;
 
 function layout({ lang, slug, title, body, pageData = {}, description, fullBleed = false }) {
   const t = i18n[lang];
@@ -70,7 +80,7 @@ function layout({ lang, slug, title, body, pageData = {}, description, fullBleed
     (l) => `<link rel="alternate" hreflang="${l}" href="${config.domain}/${pagePath(l, slug).replace(/index\.html$/, "")}">`
   ).join("\n  ");
   const shopConfig = { payments: config.payments, shipping: config.shipping };
-  const page = { lang, root, ...pageData };
+  const page = { lang, root, search: products.map((p) => ({ name: p.text[lang].name, short: p.text[lang].short, href: link(`products/${p.id}`) })), ...pageData };
   const s = config.seller;
 
   return `<!doctype html>
@@ -93,17 +103,31 @@ ${isDemo ? `<div class="demo-bar">${esc(t.footer.demo)}</div>` : ""}
 <header class="site-header">
   <div class="wrap">
     ${logo(link(""), t)}
-    <nav class="nav">
-      ${navItem("", t.navHome)}
-      <a href="${link("")}#produkty">${esc(t.nav.products)}</a>
-      ${navItem("shipping", t.nav.shipping)}
+    <nav class="nav" id="site-nav" aria-label="Menu">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false">${esc(t.nav.products)} ${ICONS.chevron}</button>
+        <div class="dd-menu">
+          ${products.map((p) => `<a href="${link(`products/${p.id}`)}"${slug === `products/${p.id}` ? ' aria-current="page"' : ""}>${esc(p.text[lang].name)}</a>`).join("")}
+          <a href="${link("")}#produkty">${esc(t.product.back)}</a>
+        </div>
+      </div>
+      ${navItem("about", t.navAbout)}
+      ${navItem("install", t.navInstall)}
+      ${navItem("faq", t.navFaq)}
       ${navItem("contact", t.nav.contact)}
+      <div class="nav-extra">${themeToggle(t)}<div class="langs">${langs}</div></div>
     </nav>
     <div class="tools">
-      <button class="theme-toggle" type="button" data-label-blue="${esc(t.theme.blue)}" data-label-noir="${esc(t.theme.noir)}" aria-label="${esc(t.theme.label)}">
-        <span class="sw sw-blue" aria-hidden="true"></span><span class="sw sw-noir" aria-hidden="true"></span><span class="tt">${esc(t.theme.label)}</span>
-      </button>
-      <div class="langs">${langs}</div>
+      <span class="vsep" aria-hidden="true"></span>
+      <button class="icon-btn search-btn" type="button" aria-label="${esc(t.search.label)}" aria-expanded="false">${ICONS.search}</button>
+      <a class="icon-btn cart" href="${link("")}#produkty" aria-label="${esc(t.cart)}">${ICONS.bag}<span class="cart-badge">0</span></a>
+      <button class="icon-btn burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">${ICONS.burger}</button>
+    </div>
+  </div>
+  <div class="search-pop" hidden>
+    <div class="wrap">
+      <input type="search" class="search-input" placeholder="${esc(t.search.placeholder)}" aria-label="${esc(t.search.label)}">
+      <ul class="search-results"></ul>
     </div>
   </div>
 </header>
@@ -112,14 +136,20 @@ ${isDemo ? `<div class="demo-bar">${esc(t.footer.demo)}</div>` : ""}
   <div class="wrap foot-main">
     ${logo(link(""), t)}
     <nav class="foot-nav">
-      <a href="${link("")}">${esc(t.navHome)}</a>
       <a href="${link("")}#produkty">${esc(t.nav.products)}</a>
+      <a href="${link("about")}">${esc(t.navAbout)}</a>
+      <a href="${link("install")}">${esc(t.navInstall)}</a>
+      <a href="${link("faq")}">${esc(t.navFaq)}</a>
       <a href="${link("shipping")}">${esc(t.nav.shipping)}</a>
       <a href="${link("contact")}">${esc(t.nav.contact)}</a>
     </nav>
-    <div class="social">
-      <a href="#" aria-label="Facebook" title="TODO: link do Facebooka">${ICONS.facebook}</a>
-      <a href="#" aria-label="YouTube" title="TODO: link do YouTube">${ICONS.youtube}</a>
+    <div class="foot-tools">
+      ${themeToggle(t)}
+      <div class="langs">${langs}</div>
+      <div class="social">
+        <a href="#" aria-label="Facebook" title="TODO: link do Facebooka">${ICONS.facebook}</a>
+        <a href="#" aria-label="YouTube" title="TODO: link do YouTube">${ICONS.youtube}</a>
+      </div>
     </div>
   </div>
   <div class="wrap foot-legal">
@@ -150,11 +180,11 @@ function homePage(lang) {
     const pt = p.text[lang];
     const href = `products/${p.id}/index.html`;
     return `<article class="pcard">
-      <a class="pimg" href="${href}"><img src="../assets/${p.image}" alt="${esc(pt.name)}" width="260" height="260"></a>
+      <a class="pimg" href="${href}"><img class="art-svg" src="../assets/${p.image}" alt="${esc(pt.name)}" width="260" height="260"><img class="art-photo" src="../assets/${p.photo}" alt="${esc(pt.name)}" loading="lazy"></a>
       <div class="pbody">
-        <h3><a href="${href}">${esc(pt.name)}</a></h3>
+        <h3><a href="${href}"><span class="t-short">${esc(pt.name)}</span><span class="t-long">${esc(t.cardTitles[p.id])}</span></a></h3>
         <p class="pfit">${esc(p.fits.join(" / "))}</p>
-        <p>${esc(pt.short)}</p>
+        <p><span class="t-short">${esc(pt.short)}</span><span class="t-long">${esc(t.cardTexts[p.id])}</span></p>
         <ul class="ticks">${p.features[lang].map((f) => `<li>${ICONS.check}${esc(f)}</li>`).join("")}</ul>
         <div class="pfoot">
           <span class="price">${esc(money(p.price[cur], cur, lang))}</span>
@@ -166,8 +196,8 @@ function homePage(lang) {
       </div>
     </article>`;
   }).join("\n");
-  const badgeIcons = [ICONS.shield, ICONS.truck, ICONS.wrench, ICONS.car];
-  const badges = t.badges.map(([a, b], i) => `<div class="badge">${badgeIcons[i]}<span>${esc(a)}<br><small>${esc(b)}</small></span></div>`).join("");
+  const badgeIcons = [ICONS.shield, ICONS.diamond, ICONS.tools, ICONS.headset];
+  const badges = t.badges.map(([a, b], i) => `<div class="badge">${badgeIcons[i]}<span>${esc(a)}${b ? `<br><small>${esc(b)}</small>` : ""}</span></div>`).join("");
 
   return layout({
     lang, slug: "", title: "", fullBleed: true,
@@ -177,7 +207,7 @@ function homePage(lang) {
     <p class="kicker">Volvo 940 / 960</p>
     <h1>${esc(t.hero.title)}</h1>
     <p class="lead">${esc(t.hero.lead)}</p>
-    <a class="btn btn-lg" href="#produkty">${esc(t.home.cta)} ${ICONS.arrow}</a>
+    <a class="btn btn-lg" href="#produkty">${esc(t.home.cta)} <span class="ar-s">${ICONS.arrow}</span><span class="ar-l">${ICONS.arrowLong}</span></a>
   </div>
 </section>
 <section id="produkty" class="wrap products">
@@ -187,10 +217,10 @@ function homePage(lang) {
 <section class="badges"><div class="wrap badges-in">${badges}</div></section>
 <section class="story">
   <div class="wrap story-in">
-    <p class="kicker">${esc(t.story.kicker)}</p>
+    <p class="kicker">${esc(config.shopName)}</p>
     <h2>${esc(t.story.title)}</h2>
     <p>${esc(t.story.text)}</p>
-    <a class="btn btn-line" href="contact/index.html">${esc(t.story.cta)} ${ICONS.arrowLong}</a>
+    <a class="btn btn-line" href="about/index.html">${esc(t.story.cta)} ${ICONS.arrowLong}</a>
   </div>
 </section>`,
   });
@@ -213,7 +243,7 @@ function productPage(lang, p) {
     body: `
 <p class="crumb"><a href="../../index.html">← ${esc(t.back)}</a></p>
 <article class="product">
-  <div class="img"><img src="../../../assets/${p.image}" alt="${esc(pt.name)}" width="400" height="400"></div>
+  <div class="img"><img class="art-svg" src="../../../assets/${p.image}" alt="${esc(pt.name)}" width="400" height="400"><img class="art-photo" src="../../../assets/${p.photo}" alt="${esc(pt.name)}"></div>
   <div>
     <span class="fits">${esc(t.fits)}: ${esc(p.fits.join(" · "))}</span>
     <h1 style="font-size:clamp(30px,4vw,44px)">${esc(pt.name)}</h1>
@@ -285,9 +315,9 @@ function contactPage(lang) {
   });
 }
 
-function legalPage(lang, kind, slug) {
-  const doc = legal[kind][lang] || legal[kind].en;
-  const fallback = !legal[kind][lang] && i18n[lang].legalFallback;
+function legalPage(lang, kind, slug, src = legal) {
+  const doc = src[kind][lang] || src[kind].en;
+  const fallback = !src[kind][lang] && i18n[lang].legalFallback;
   return layout({
     lang, slug, title: doc.title,
     body: `<div class="prose">
@@ -381,6 +411,9 @@ async function build() {
       ["contact", contactPage(lang)],
       ["terms", legalPage(lang, "terms", "terms")],
       ["privacy", legalPage(lang, "privacy", "privacy")],
+      ["about", legalPage(lang, "about", "about", contentPages)],
+      ["install", legalPage(lang, "install", "install", contentPages)],
+      ["faq", legalPage(lang, "faq", "faq", contentPages)],
       ["checkout-demo", demoCheckoutPage(lang)],
       ["success", successPage(lang)],
       ["cancel", cancelPage(lang)],

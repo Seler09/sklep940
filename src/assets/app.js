@@ -205,22 +205,98 @@
   //  Przełącznik motywu (blue / noir), zapamiętany w localStorage
   // -----------------------------------------------------------
   function initThemeToggle() {
-    var btn = $(".theme-toggle");
-    if (!btn) return;
+    var btns = document.querySelectorAll(".theme-toggle");
+    if (!btns.length) return;
     var html = document.documentElement;
     function label() {
       var next = html.dataset.theme === "noir" ? "blue" : "noir";
-      btn.title = btn.getAttribute("data-label-" + next);
-      btn.setAttribute("aria-pressed", html.dataset.theme === "noir" ? "true" : "false");
+      btns.forEach(function (b) {
+        b.title = b.getAttribute("data-label-" + next);
+        b.setAttribute("aria-pressed", html.dataset.theme === "noir" ? "true" : "false");
+      });
     }
-    btn.addEventListener("click", function () {
-      html.dataset.theme = html.dataset.theme === "noir" ? "blue" : "noir";
-      try { localStorage.setItem("shop.theme", html.dataset.theme); } catch (e) {}
-      label();
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        html.dataset.theme = html.dataset.theme === "noir" ? "blue" : "noir";
+        try { localStorage.setItem("shop.theme", html.dataset.theme); } catch (e) {}
+        label();
+      });
     });
     label();
   }
 
+  // -----------------------------------------------------------
+  //  Nagłówek: menu Produkty, menu mobilne, wyszukiwarka
+  // -----------------------------------------------------------
+  function initHeader() {
+    var header = $(".site-header");
+    if (!header) return;
+    var dd = $(".dd", header), ddBtn = $(".dd-btn", header);
+    var burger = $(".burger", header), nav = $("#site-nav");
+    var sBtn = $(".search-btn", header), pop = $(".search-pop", header);
+    var input = $(".search-input", header), list = $(".search-results", header);
+
+    function closeDd() { dd.classList.remove("open"); ddBtn.setAttribute("aria-expanded", "false"); }
+    ddBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !dd.classList.contains("open");
+      dd.classList.toggle("open", open);
+      ddBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    burger.addEventListener("click", function () {
+      var open = !nav.classList.contains("open");
+      nav.style.setProperty("--hdr", Math.round(header.getBoundingClientRect().bottom) + "px");
+      nav.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a") && nav.classList.contains("open")) burger.click();
+    });
+
+    function render() {
+      var q = input.value.trim().toLowerCase();
+      var items = (page.search || []).filter(function (p) {
+        return !q || (p.name + " " + p.short).toLowerCase().indexOf(q) !== -1;
+      });
+      list.innerHTML = "";
+      if (!items.length) {
+        var li = document.createElement("li"); li.className = "none";
+        li.textContent = page.lang === "pl" ? "Brak wyników" : "No results";
+        list.appendChild(li); return;
+      }
+      items.forEach(function (p) {
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = p.href; a.textContent = p.name;
+        var sm = document.createElement("small"); sm.textContent = p.short;
+        a.appendChild(sm); li.appendChild(a); list.appendChild(li);
+      });
+    }
+    sBtn.addEventListener("click", function () {
+      var open = pop.hidden;
+      pop.hidden = !open;
+      sBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { render(); input.focus(); }
+    });
+    input.addEventListener("input", render);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { var a = $("a", list); if (a) location.href = a.href; }
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".dd")) closeDd();
+      if (!pop.hidden && !e.target.closest(".search-pop") && !e.target.closest(".search-btn")) { pop.hidden = true; sBtn.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      closeDd();
+      if (!pop.hidden) { pop.hidden = true; sBtn.focus(); }
+      if (nav.classList.contains("open")) burger.click();
+    });
+  }
+
+  initHeader();
   initThemeToggle();
   initBuyForm();
   initDemoCheckout();

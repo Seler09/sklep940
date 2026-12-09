@@ -11,7 +11,8 @@ export const products = [
     price: { PLN: 400, EUR: 95 },
     availability: "in_stock",
     shipDays: 3,
-    image: "img/tunnel-frame.svg", // TODO: podmienić na zdjęcia
+    image: "img/tunnel-frame.svg", // grafika (motyw niebieski)
+    photo: "img/tunnel-frame.jpg", // TODO: zdjęcie z makiety – podmienić na prawdziwe
     fits: ["Volvo 940"],
     features: {
       pl: ["Pasuje bez przeróbek", "Odporna na temperaturę", "Montaż w kilka minut"],
@@ -84,7 +85,8 @@ export const products = [
     price: { PLN: 590, EUR: 139 }, // TODO: cena do ustalenia
     availability: "made_to_order",
     shipDays: 14,
-    image: "img/round-clock.svg", // TODO: podmienić na zdjęcia
+    image: "img/round-clock.svg", // grafika (motyw niebieski)
+    photo: "img/round-clock.jpg", // TODO: zdjęcie z makiety (zegar cyfrowy!) – podmienić na prawdziwe
     fits: ["Volvo 940", "Volvo 960"],
     features: {
       pl: ["Czytelna tarcza", "W miejsce oryginalnego zegara", "Zasilanie z instalacji 12 V"],
