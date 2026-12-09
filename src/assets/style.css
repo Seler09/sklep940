@@ -570,7 +570,7 @@ mark.todo { background: rgba(242,180,67,.18); color: var(--warn); border-radius:
   .tools { margin-left: auto; }
   .foot-tools .langs { margin-left: 0; }
 }
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   [data-theme=noir] .hero {
     display: block; min-height: 0;
     background: linear-gradient(0deg, #0c0d0f 0%, #0c0d0f 46%, rgba(12,13,15,.2) 70%, rgba(12,13,15,0) 100%),
@@ -606,4 +606,10 @@ mark.todo { background: rgba(242,180,67,.18); color: var(--warn); border-radius:
   .nav-extra .langs { align-items: center; }
   .nav-extra .langs a { padding: 8px 9px !important; border: 0 !important; font-size: 12px !important; width: auto !important; }
   [data-theme=noir] .dd-menu { background: none; }
+}
+@media (min-width: 600px) and (max-width: 960px) {
+  [data-theme=noir] .hero { background: linear-gradient(0deg, #0c0d0f 0%, #0c0d0f 40%, rgba(12,13,15,.2) 70%, rgba(12,13,15,0) 100%), url("img/hero-noir.jpg") center top / 100% auto no-repeat, #0c0d0f; }
+  [data-theme=noir] .hero-in { padding-top: 30vw; }
+  [data-theme=noir] .story { background: linear-gradient(0deg, #0c0d0f 0%, #0c0d0f 40%, rgba(12,13,15,0) 70%), url("img/car-noir.jpg") center top / 100% auto no-repeat, #0c0d0f; }
+  [data-theme=noir] .story-in { padding-top: 22vw; }
 }
