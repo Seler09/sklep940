@@ -241,7 +241,7 @@ function homePage(lang) {
 <section class="badges n-only"><div class="wrap badges-in">${badges}</div></section>
 <section class="badges b-only"><div class="wrap badges-in">${badgesBlue}</div></section>
 
-<section class="sec how">
+<section class="sec how b-only">
   <div class="wrap">
     <p class="kicker">${esc(h.howKicker)}</p>
     <h2>${esc(h.howTitle)}</h2>
@@ -249,7 +249,7 @@ function homePage(lang) {
   </div>
 </section>
 
-<section class="sec details">
+<section class="sec details b-only">
   <div class="wrap">
     <p class="kicker">${esc(h.detailsKicker)}</p>
     ${details}
@@ -265,7 +265,7 @@ function homePage(lang) {
   </div>
 </section>
 
-<section class="sec faq-sec">
+<section class="sec faq-sec b-only">
   <div class="wrap faq-in">
     <div>
       <p class="kicker">${esc(h.faqKicker)}</p>
@@ -276,7 +276,7 @@ function homePage(lang) {
   </div>
 </section>
 
-<section class="cta-band">
+<section class="cta-band b-only">
   <div class="wrap cta-in">
     <div><h2>${esc(h.ctaTitle)}</h2><p>${esc(h.ctaText)}</p></div>
     <a class="btn btn-lg" href="contact/index.html">${esc(h.ctaBtn)} <span class="ar-s">${ICONS.arrow}</span><span class="ar-l">${ICONS.arrowLong}</span></a>
